@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue } from "next/font/google";
 import Script from "next/script";
 import { SITE } from "@/config/site";
+import { buildBusinessJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 // 영문 디스플레이용. 대문자 전용 콘덴스드 서체라 브랜드 표기에만 쓴다(본문 금지).
@@ -13,7 +14,9 @@ const bebasNeue = Bebas_Neue({
   variable: "--font-bebas-neue",
 });
 
-const TITLE = `${SITE.name} ${SITE.branch} | 두피문신 SMP 전문`;
+// 선두의 지역 키워드는 로컬 검색 노출용이다 — 뒤쪽 "두피문신"과 겹쳐 보여도
+// 의도된 중복이니 정리하지 말 것 (2026-08-19 대표 지시).
+const TITLE = `강남두피문신 | ${SITE.name} ${SITE.branch} | 두피문신 SMP 전문`;
 // 지역 키워드("강남", 역명)를 넣는다 — "강남 두피문신" 류 로컬 검색 대응.
 // 검색 결과에서 잘리지 않게 ~155자 안쪽을 유지할 것.
 const DESCRIPTION =
@@ -48,67 +51,7 @@ export const metadata: Metadata = {
   },
 };
 
-// 도메인·전화가 채워지기 전(스켈레톤 상태)에는 구조화 데이터를 렌더하지 않는다.
-const businessJsonLd =
-  SITE.domain && SITE.phone
-    ? {
-        "@context": "https://schema.org",
-        // LocalBusiness의 하위 타입 — 업종을 구체화하면 로컬 검색 분류에 유리하다.
-        "@type": "HealthAndBeautyBusiness",
-        "@id": `${SITE.domain}/#business`,
-        name: `${SITE.name} ${SITE.branch}`,
-        image: `${SITE.domain}/og-image.jpg`,
-        url: SITE.domain,
-        telephone: SITE.phone,
-        priceRange: "₩₩",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: SITE.address.street,
-          addressLocality: SITE.address.locality,
-          addressRegion: SITE.address.region,
-          // 우편번호는 아직 미정 — 빈 문자열을 내보내면 구조화 데이터가 지저분해진다.
-          ...(SITE.address.postalCode
-            ? { postalCode: SITE.address.postalCode }
-            : {}),
-          addressCountry: "KR",
-        },
-        ...(SITE.geo.lat && SITE.geo.lng
-          ? {
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: SITE.geo.lat,
-                longitude: SITE.geo.lng,
-              },
-            }
-          : {}),
-        ...(SITE.hours.opens
-          ? {
-              openingHoursSpecification: {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                  "Sunday",
-                ],
-                opens: SITE.hours.opens,
-                closes: SITE.hours.closes,
-              },
-            }
-          : {}),
-        sameAs: [
-          SITE.links.instagram,
-          SITE.links.instagramWork,
-          SITE.links.kakao,
-          SITE.links.naverMap,
-          SITE.links.youtube,
-        ].filter(Boolean),
-        ...(SITE.links.naverMap ? { hasMap: SITE.links.naverMap } : {}),
-      }
-    : null;
+const businessJsonLd = buildBusinessJsonLd();
 
 export default function RootLayout({
   children,

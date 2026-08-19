@@ -35,10 +35,12 @@ export const SITE = {
     locality: "서울특별시",
     region: "강남구",
     street: "선릉로152길 10, 4층",
-    postalCode: "", // TODO(본점)
+    postalCode: "06014",
     landmark: "압구정로데오역 4번 출구 도보 5분",
   },
-  geo: { lat: 0, lng: 0 }, // TODO(본점): 지도 좌표
+  // 구글맵 등록 핀 기준 (2026-08-19 대표 제공 링크에서 확인).
+  // 옮기면 JSON-LD의 GeoCoordinates가 실제 위치와 어긋난다 — 지도에서 재확인 후 고칠 것.
+  geo: { lat: 37.5240116, lng: 127.0403312 },
   // 24시간 영업. schema.org에서 "24시간"은 00:00~23:59로 표기한다
   // (opens와 closes를 같은 값으로 두면 "영업 안 함"으로 읽힌다).
   hours: { opens: "00:00", closes: "23:59", display: "24시간 영업 · 연중무휴" },
