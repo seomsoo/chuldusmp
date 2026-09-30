@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { SITE, telHref } from "@/config/site";
 import { SERVICES } from "@/content/services";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { track } from "@/lib/analytics";
 
 // 00 소개 탭은 시술이 아니므로 희망 시술 목록에서 제외한다.
 const TOPICS = [
@@ -79,6 +80,10 @@ function ConsultForm({ endpoint }: { endpoint: string }) {
         return;
       }
       setStatus("sent");
+      // 전환 이벤트 — 서버가 실제 발송을 확인한 뒤(res.ok)에만 보낸다.
+      // 허니팟이 채워진 봇 제출도 서버는 ok를 주므로(봇에게 티 내지 않으려고)
+      // 여기서 걸러낸다. 이름·연락처는 GA 정책상 보내지 않는다.
+      if (!data.company) track("generate_lead", { topic: String(data.topic) });
       form.reset();
     } catch {
       setError(DEFAULT_ERROR);

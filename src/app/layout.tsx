@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue } from "next/font/google";
 import Script from "next/script";
+import ContactTracker from "@/components/ContactTracker";
 import { SITE } from "@/config/site";
 import { buildBusinessJsonLd } from "@/lib/structured-data";
 import "./globals.css";
@@ -89,6 +90,7 @@ export default function RootLayout({
             <Script id="google-analytics" strategy="afterInteractive">
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${ga4Ids.map((id) => `gtag('config','${id}');`).join("")}`}
             </Script>
+            <ContactTracker />
           </>
         ) : null}
       </body>
