@@ -22,6 +22,11 @@ const TITLE = `강남두피문신 | ${SITE.name} ${SITE.branch} | 두피문신 S
 const DESCRIPTION =
   "모근 하나 크기의 점을 두피에 하나씩 새기는 두피문신(SMP). 헤어라인·가르마·정수리·삭발 스타일·흉터 커버까지 두상에 맞춰 작업합니다. 강남 압구정로데오역 도보 5분, 상담은 무료입니다.";
 
+// 계정별 값(소유확인 코드·GA4 속성) — 빈 값은 태그·스크립트로 내보내지 않는다.
+const googleVerification = SITE.verification.google.filter(Boolean);
+const naverVerification = SITE.verification.naver.filter(Boolean);
+const ga4Ids = SITE.analytics.ga4Ids.filter(Boolean);
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -44,9 +49,9 @@ export const metadata: Metadata = {
       }
     : {}),
   verification: {
-    ...(SITE.verification.google ? { google: SITE.verification.google } : {}),
-    ...(SITE.verification.naver
-      ? { other: { "naver-site-verification": SITE.verification.naver } }
+    ...(googleVerification.length ? { google: googleVerification } : {}),
+    ...(naverVerification.length
+      ? { other: { "naver-site-verification": naverVerification } }
       : {}),
   },
 };
@@ -75,14 +80,14 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-dvh flex-col overflow-x-hidden">
         {children}
-        {SITE.analytics.ga4Id ? (
+        {ga4Ids.length ? (
           <>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analytics.ga4Id}`}
+              src={`https://www.googletagmanager.com/gtag/js?id=${ga4Ids[0]}`}
               strategy="afterInteractive"
             />
             <Script id="google-analytics" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.analytics.ga4Id}');`}
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${ga4Ids.map((id) => `gtag('config','${id}');`).join("")}`}
             </Script>
           </>
         ) : null}

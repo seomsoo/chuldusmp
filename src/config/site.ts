@@ -51,13 +51,28 @@ export const SITE = {
     // (보내지지도 않는데 "접수되었습니다"가 뜨면 문의가 통째로 유실되기 때문이다.)
     consultEndpoint: "/api/consult",
   },
-  // 본점 전용 GA4 속성 (2026-08-03 생성). 다른 지점 것과 별개 — 재사용 금지.
-  analytics: { ga4Id: "G-NQ23BXVRNR" },
+  // 본점 전용 GA4 속성. 다른 지점 것과 별개 — 재사용 금지.
+  // 계정마다 속성이 달라 배열로 둔다 — gtag.js는 한 번만 로드하고 ID마다
+  // config를 걸어 같은 이벤트가 모든 속성에 수집된다. 빈 문자열은 렌더하지 않는다.
+  analytics: {
+    ga4Ids: [
+      "G-NQ23BXVRNR", // 대표 계정 (2026-08-03 생성)
+      "G-REX5FE34FW", // 관리자 새 계정 (2026-09-30)
+    ],
+  },
   // 검색엔진 소유확인 메타태그 (2026-08-03 등록 — 네이버 서치어드바이저,
   // 구글 서치콘솔 URL 접두어 속성).
+  // 계정마다 코드가 달라 배열로 둔다 — 한 줄 = 한 계정. 기존 줄을 지우면
+  // 그 계정의 소유확인이 풀리므로 추가만 할 것. 빈 문자열은 렌더하지 않는다.
   verification: {
-    naver: "1eb7a06f9f3780ad1b592ff1aac2c0a5532295da",
-    google: "1H-jySubFXmVBFaXcQVCAUKpXPI9mK_bmKe64dwZUVU",
+    naver: [
+      "1eb7a06f9f3780ad1b592ff1aac2c0a5532295da", // 대표 계정
+      "2c5e84404828bc8b01f32478beb661fc4e49211a", // 관리자 새 계정 (2026-09-30)
+    ],
+    google: [
+      "1H-jySubFXmVBFaXcQVCAUKpXPI9mK_bmKe64dwZUVU", // 대표 계정
+      "bYv0wdnXDvEdqUPxZksxZQcXNjycLuM8Hij2bycXXCg", // 관리자 새 계정 (2026-09-30)
+    ],
   },
 
   // 초상권 동의 게이트. false면 전후 사진을 실사진 대신 플레이스홀더로 렌더한다.
