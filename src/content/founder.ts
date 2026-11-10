@@ -6,7 +6,7 @@ export const FOUNDER = {
   role: "출두SMP 대표 · 강남본점 대표원장",
   tagline: "정통 SMP 1세대 테크니션",
   regions: "KOREA · CHINA · VIETNAM · INDONESIA · MALAYSIA · UNITED KINGDOM",
-  portrait: pick(CEO_IMAGES, "ceo-portrait-03"),
+  portrait: pick(CEO_IMAGES, "ceo-portrait-05"),
 };
 
 export const CAREERS: string[] = [

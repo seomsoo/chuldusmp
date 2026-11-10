@@ -229,6 +229,13 @@ export const CEO_IMAGES: readonly SiteImage[] = [
     height: 1402,
     alt: "회색 스튜디오 배경에서 흰 셔츠에 넥타이를 맨 출두 SMP 대표원장 프로필",
   },
+  // Founder 섹션용 전신 컷(2026-11-10 교체). 4:5, 어두운 차콜 배경(#202224 상단 → #656364 하단).
+  {
+    src: "/images/ceo/ceo-portrait-05.webp",
+    width: 1600,
+    height: 2000,
+    alt: "어두운 회색 스튜디오 배경에서 검정 수트에 넥타이를 매고 한 손을 주머니에 넣은 출두 SMP 대표원장",
+  },
 ];
 
 /** 시술 안내 카드뉴스 — group이 시술 종류다 */

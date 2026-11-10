@@ -19,14 +19,26 @@ export default function Founder() {
   return (
     <section id="about" className="bg-page">
       <div className="split grid items-stretch dk:grid-cols-2">
-        {/* 대표 사진은 원본 비율 그대로 contain — 잘리지 않는다.
+        {/* 모바일: 원본 4:5 비율 그대로 전체 폭 — 잘리지 않는다.
             모바일 높이는 width/height 고유 크기에서 나온다(fill + aspect-ratio 금지) —
             구형 iOS WebKit이 aspect-ratio: var(…)를 무시해 컨테이너가 0으로 접히는
             실기기 사고가 있었다(2026-07-29). 데스크톱만 클래스로 fill을 재현한다.
-            데스크톱에서 생기는 좌우 여백은 본문 쪽과 같은 page 색으로 채운다.
-            사진의 스튜디오 배경(#EBEBEB~#F0EFF2)이 page(#F2F3F5)와 거의 같아
-            경계가 드러나지 않는다 — 배경 톤이 다른 사진으로 교체하면 다시 확인할 것. */}
-        <div className="relative overflow-hidden bg-page dk:min-h-[760px]">
+            데스크톱: contain — 사진 전체(전신)가 그대로 보여야 한다(대표 요청,
+            2026-11-10. cover로 채웠더니 다리가 잘려 상체만 보인다고 반려됨).
+            현재 사진(portrait-05)은 배경이 어두운 차콜 그라데이션(#202224~#656364)이라
+            contain의 좌우 여백을 단색으로 채우면 경계가 드러난다. 그래서 같은 사진을
+            cover + 블러로 뒤에 깔아 여백이 사진 배경의 연장처럼 보이게 한다.
+            같은 src·sizes라 브라우저가 한 번만 받는다(추가 전송 없음).
+            로딩 중 배경은 사진 상단 톤에 맞춘다. */}
+        <div className="relative overflow-hidden bg-[#2a2c2e] dk:min-h-[760px]">
+          <Image
+            src={FOUNDER.portrait.src}
+            alt=""
+            aria-hidden
+            fill
+            sizes="(max-width: 900px) 100vw, 50vw"
+            className="hidden scale-110 object-cover blur-2xl dk:block"
+          />
           <Image
             src={FOUNDER.portrait.src}
             alt={FOUNDER.portrait.alt}
