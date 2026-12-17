@@ -83,8 +83,11 @@ function ConsultForm({ endpoint }: { endpoint: string }) {
       setStatus("sent");
       // 전환 이벤트 — 서버가 실제 발송을 확인한 뒤(res.ok)에만 보낸다.
       // 허니팟이 채워진 봇 제출도 서버는 ok를 주므로(봇에게 티 내지 않으려고)
-      // 여기서 걸러낸다. 이름·연락처는 GA 정책상 보내지 않는다.
-      if (!data.company) track("generate_lead", { topic: String(data.topic) });
+      // 여기서 걸러낸다.
+      // 폼 입력값은 파라미터로 하나도 보내지 않는다 — 이름·연락처는 GA 정책상,
+      // 희망 시술(topic)도 처리방침 8항("폼 입력값은 추적 도구로 보내지 않음")과
+      // 동의 문구("상담 목적으로만")에 맞춰 뺐다(2026-12-18).
+      if (!data.company) track("generate_lead");
       form.reset();
     } catch {
       setError(DEFAULT_ERROR);
