@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SITE } from "@/config/site";
 
 // 소셜 글리프는 lucide를 쓰지 않는다 — Instagram·Youtube가 deprecated이고(향후 제거 예정)
@@ -123,6 +124,14 @@ export default function Footer() {
               </>
             )}
           </p>
+          {/* 법령상 처리방침 링크는 다른 고지와 구별되게(굵게·밝게) 둔다.
+              세로 패딩은 모바일 탭 영역 확보용. */}
+          <Link
+            href="/privacy"
+            className="mt-1 inline-block py-2 text-[12.5px] font-bold text-night-head underline-offset-4 hover:underline"
+          >
+            개인정보처리방침
+          </Link>
         </div>
 
         {/* 아이콘 자체는 22px지만 링크에 패딩을 줘 모바일 탭 영역을 44px로 확보한다. */}

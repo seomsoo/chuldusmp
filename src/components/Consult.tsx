@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SITE, telHref } from "@/config/site";
 import { SERVICES } from "@/content/services";
@@ -174,8 +175,19 @@ function ConsultForm({ endpoint }: { endpoint: string }) {
 
       <label className="flex items-start gap-2.5 text-[12.5px] leading-[1.6] text-ink-soft">
         <input type="checkbox" name="consent" required className="mt-[3px]" />
-        개인정보 수집 및 이용에 동의합니다. (상담 목적으로만 사용되며 상담 종료
-        후 파기합니다)
+        <span>
+          개인정보 수집 및 이용에 동의합니다. (상담 목적으로만 사용되며 상담
+          종료 후 파기합니다){" "}
+          {/* 새 탭 — 같은 탭으로 가면 쓰던 폼 내용이 날아간다.
+              라벨 안의 링크는 눌러도 체크박스를 토글하지 않는다(대화형 요소). */}
+          <Link
+            href="/privacy"
+            target="_blank"
+            className="font-semibold text-ink underline underline-offset-2"
+          >
+            자세히
+          </Link>
+        </span>
       </label>
 
       <button
