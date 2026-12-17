@@ -5,7 +5,8 @@ import { SITE } from "@/config/site";
 import { track } from "@/lib/analytics";
 
 /**
- * 전화·카카오톡 링크 클릭을 GA4 이벤트로 보낸다 (click_phone / click_kakao).
+ * 전화·카카오톡 링크 클릭을 전환 이벤트로 보낸다 (click_phone / click_kakao).
+ * GA4와 메타 픽셀 양쪽으로 간다 — 픽셀 쪽 이름은 lib/analytics.ts의 PIXEL_EVENTS.
  *
  * 링크가 퀵메뉴·상담 섹션·푸터에 흩어져 있어서 링크마다 핸들러를 달지 않고
  * 문서에 한 번 위임한다 — 새 자리에 링크를 추가해도 href만 같으면 자동으로

@@ -27,6 +27,7 @@ const DESCRIPTION =
 const googleVerification = SITE.verification.google.filter(Boolean);
 const naverVerification = SITE.verification.naver.filter(Boolean);
 const ga4Ids = SITE.analytics.ga4Ids.filter(Boolean);
+const metaPixelId = SITE.analytics.metaPixelId;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -90,9 +91,19 @@ export default function RootLayout({
             <Script id="google-analytics" strategy="afterInteractive">
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${ga4Ids.map((id) => `gtag('config','${id}');`).join("")}`}
             </Script>
-            <ContactTracker />
           </>
         ) : null}
+        {/* 메타 픽셀 — 광고 측이 준 기본 코드 그대로(fbevents.js 로더 + init + PageView).
+            요청서는 <head>였지만 GA와 같이 afterInteractive로 첫 화면 뒤에 싣는다
+            (인스타 인앱·LTE 유입이라 첫 화면을 막지 않는 게 우선). 싱글페이지라
+            라우트 전환이 없으므로 PageView는 여기 한 번이면 된다.
+            <noscript> 픽셀 이미지는 뺐다 — JS가 꺼져 있으면 상담 폼도 동작하지 않는다. */}
+        {metaPixelId ? (
+          <Script id="meta-pixel" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`}
+          </Script>
+        ) : null}
+        {ga4Ids.length || metaPixelId ? <ContactTracker /> : null}
       </body>
     </html>
   );
