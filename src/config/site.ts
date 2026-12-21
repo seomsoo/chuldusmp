@@ -44,7 +44,7 @@ export const SITE = {
   geo: { lat: 37.5240116, lng: 127.0403312 },
   // 24시간 영업. schema.org에서 "24시간"은 00:00~23:59로 표기한다
   // (opens와 closes를 같은 값으로 두면 "영업 안 함"으로 읽힌다).
-  hours: { opens: "00:00", closes: "23:59", display: "24시간 영업 · 연중무휴" },
+  hours: { opens: "00:00", closes: "23:59", display: "24시간 영업, 연중무휴" },
   forms: {
     // 솔라피(SMS/알림톡) 접수 엔드포인트. 실제 발송 설정은 env로 관리한다
     // (.env.example 참고) — API 키는 이 파일에 절대 넣지 않는다.

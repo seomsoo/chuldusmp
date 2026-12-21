@@ -65,7 +65,7 @@ const SEEDS: { n: string; quote: string; who: string }[] = [
 ];
 
 export const REVIEWS: Review[] = SEEDS.map((s) => ({
-  ...pick(REVIEW_IMAGES, `review-naver-${s.n}`, `${s.quote} — ${s.who}`),
+  ...pick(REVIEW_IMAGES, `review-naver-${s.n}`, `“${s.quote}” (${s.who})`),
   quote: `“${s.quote}”`,
   who: s.who,
 }));

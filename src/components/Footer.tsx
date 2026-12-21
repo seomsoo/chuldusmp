@@ -108,7 +108,7 @@ export default function Footer() {
                 <br />
                 대표 {SITE.owner}
                 {SITE.businessNumber &&
-                  ` · 사업자등록번호 ${SITE.businessNumber}`}
+                  ` | 사업자등록번호 ${SITE.businessNumber}`}
               </>
             )}
             {SITE.phone && (

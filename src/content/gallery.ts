@@ -11,16 +11,16 @@ import { pick, type Media } from "./media";
 // - 부위: 카탈로그의 group 태그(hairline / crown / part-line)를 라벨로 옮긴다.
 // - 성별: 카탈로그의 gender 태그 — "여성" 필터(대표 요청, 2026-08-03)가 읽는다.
 // 사진을 더 넣어도 images.ts에 group(+여성이면 gender)만 달아두면 목록이 자동으로 따라온다.
-const GROUP_LABEL: Record<string, "헤어라인" | "정수리·가르마"> = {
+const GROUP_LABEL: Record<string, "헤어라인" | "정수리/가르마"> = {
   hairline: "헤어라인",
-  crown: "정수리·가르마",
-  "part-line": "정수리·가르마",
+  crown: "정수리/가르마",
+  "part-line": "정수리/가르마",
 };
 
 export const GALLERY_CATEGORIES = [
   "전체",
   "헤어라인",
-  "정수리·가르마",
+  "정수리/가르마",
   "여성",
 ] as const;
 export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
@@ -44,5 +44,5 @@ export const GALLERY: GalleryItem[] = [
   if (!label) return [];
   const tags: GalleryCategory[] = [label];
   if (img.gender === "female") tags.push("여성");
-  return [{ ...img, caption: `${label} · 시술 전후 기록`, tags }];
+  return [{ ...img, caption: `${label} 시술 전후 기록`, tags }];
 });

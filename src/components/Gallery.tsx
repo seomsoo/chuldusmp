@@ -36,7 +36,7 @@ function InstaCard({ href, handle }: { href: string; handle: string }) {
       <div className="relative aspect-[4/5] overflow-hidden">
         <Image
           src={INSTA_SHOT}
-          alt="출두 백호 인스타그램 프로필 — 시술 영상과 전후 기록"
+          alt="시술 영상과 전후 기록이 올라오는 출두 백호 인스타그램 프로필"
           fill
           sizes="(max-width: 900px) 72vw, 320px"
           className="object-cover object-top"
@@ -162,7 +162,7 @@ export default function Gallery() {
               <div className="relative h-[330px] overflow-hidden rounded-[26px] border border-white/12 bg-night shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                 <Image
                   src={INSTA_SHOT}
-                  alt="출두 백호 인스타그램 프로필 — 시술 영상과 전후 기록"
+                  alt="시술 영상과 전후 기록이 올라오는 출두 백호 인스타그램 프로필"
                   fill
                   sizes="(max-width: 900px) 60vw, 240px"
                   className="object-cover object-top"
@@ -176,7 +176,7 @@ export default function Gallery() {
                 MORE ON INSTAGRAM
               </span>
               <p className="mt-4 mb-0 text-[clamp(22px,3.2vw,34px)] leading-[1.3] font-extrabold tracking-[-0.03em] text-night-head">
-                시술 영상부터 비포·애프터까지,
+                시술 영상부터 비포 애프터까지,
                 <br />
                 인스타그램에 전부 준비되어 있습니다
               </p>

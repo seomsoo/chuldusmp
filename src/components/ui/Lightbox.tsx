@@ -149,7 +149,11 @@ export default function Lightbox({
                 </figcaption>
               )}
               <span className="mt-3 font-mono text-[10.5px] tracking-[0.2em] text-steel-600">
-                {many ? `${lightbox.index + 1} / ${lightbox.items.length} · ` : ""}
+                {many && (
+                  <span className="mr-4">
+                    {lightbox.index + 1} / {lightbox.items.length}
+                  </span>
+                )}
                 ESC TO CLOSE
               </span>
             </motion.figure>

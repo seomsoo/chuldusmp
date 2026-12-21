@@ -28,7 +28,7 @@ export default function Services() {
               PROCEDURE
             </span>
             <h2 className="mt-4 mb-0 text-[clamp(30px,4.6vw,52px)] leading-[1.22] font-extrabold tracking-[-0.03em]">
-              두피에 심는 것이 아니라
+              머리카락을 심지 않고
               <br />
               모근을 그려 넣습니다
             </h2>

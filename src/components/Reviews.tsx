@@ -36,7 +36,7 @@ export default function Reviews() {
               “{hero.quote}”
             </blockquote>
             <figcaption className="mt-5 font-mono text-[10px] tracking-[0.16em] text-steel-500">
-              {hero.who} · NAVER PLACE
+              {hero.who} / NAVER PLACE
             </figcaption>
           </figure>
         )}

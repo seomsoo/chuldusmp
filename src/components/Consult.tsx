@@ -11,7 +11,7 @@ import { track } from "@/lib/analytics";
 const TOPICS = [
   ...SERVICES.filter((s) => !s.intro).map((s) => s.name),
   "아카데미 문의",
-  "가맹 · 창업 문의",
+  "가맹 창업 문의",
 ];
 
 const FIELD =
@@ -21,7 +21,7 @@ const LABEL =
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const FALLBACK = "왼쪽 전화·카카오톡으로 연락 주세요.";
+const FALLBACK = "왼쪽 전화나 카카오톡으로 연락 주세요.";
 
 // 서버가 돌려주는 실패 사유 → 사용자에게 보여줄 문장.
 // 어떤 경우에도 "접수됐다"고 말하지 않는다 — 보내지지도 않았는데 성공으로 보이면
@@ -30,7 +30,7 @@ const ERRORS: Record<string, string> = {
   // 예시 번호를 적지 않는다 — 절대 규칙 2의 grep 검증(연락처 하드코딩)에 걸린다.
   phone: "휴대폰 번호 11자리를 다시 확인해주세요.",
   name: "성함을 다시 확인해주세요.",
-  consent: "개인정보 수집·이용에 동의해주셔야 접수됩니다.",
+  consent: "개인정보 수집 및 이용에 동의해주셔야 접수됩니다.",
   rate: `신청이 너무 잦습니다. 잠시 후 다시 시도하시거나 ${FALLBACK}`,
   unconfigured: `상담 접수가 아직 연결되지 않았습니다. ${FALLBACK}`,
 };
@@ -201,7 +201,7 @@ function ConsultForm({ endpoint }: { endpoint: string }) {
         {status === "sending"
           ? "보내는 중…"
           : status === "sent"
-            ? "접수되었습니다 · 순서대로 연락드립니다"
+            ? "접수되었습니다. 순서대로 연락드립니다"
             : "상담 신청하기"}
       </button>
 

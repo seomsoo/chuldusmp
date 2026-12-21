@@ -26,17 +26,17 @@ export const SERVICES: Service[] = [
   // 4장(소개 → 전후 모음 → 과정 1 → 과정 2), 문구도 카드에서 가져왔다.
   {
     num: "00",
-    name: "출두 소개 · 시술 과정",
+    name: "출두 소개와 시술 과정",
     en: "BRAND & PROCESS",
     intro: true,
-    desc: "상담과 커트, 디자인, 니들 작업을 거쳐 스타일링 컨설팅으로 마무리합니다. 두피문신과 스타일링을 함께 진행하는 것이 출두의 방식입니다.",
+    desc: "상담과 커트, 디자인, 니들 작업을 거쳐 스타일링 컨설팅으로 마무리합니다. 출두는 두피문신과 스타일링을 함께 진행합니다.",
     quote:
       "모든 고객님이 동일한 디자인일 필요는 없습니다. 맞춤형 스타일을 만들어드립니다.",
     shots: [
-      ic("intro-card-01", "브랜드 소개 — 두피문신과 스타일링"),
+      ic("intro-card-01", "두피문신과 스타일링 브랜드 소개"),
       ic("intro-card-02", "시술 전후 모음"),
-      ic("intro-card-03", "시술 과정 01–03 · 상담부터 디자인까지"),
-      ic("intro-card-04", "시술 과정 04–05 · 작업과 스타일링"),
+      ic("intro-card-03", "시술 과정 01~03, 상담부터 디자인까지"),
+      ic("intro-card-04", "시술 과정 04~05, 작업과 스타일링"),
     ],
   },
   {
@@ -44,10 +44,10 @@ export const SERVICES: Service[] = [
     name: "남/녀 헤어라인 & M자 탈모",
     en: "HAIRLINE & M-SHAPE",
     desc: "이마 라인을 새로 잡는 작업입니다. 두상 비율과 얼굴형을 먼저 재고, 실제로 자랄 수 있는 위치에만 라인을 그립니다. 남성은 각진 라인, 여성은 잔머리 흐름까지 함께 표현합니다.",
-    quote: "라인은 유행이 아니라 두상에 맞춰 잡습니다.",
+    quote: "유행보다 두상을 먼저 보고 라인을 잡습니다.",
     shots: [
-      p("procedure-hairline-16", "디자인 · 니들 작업 · 상담 과정"),
-      p("procedure-hairline-13", "시술 전 · 디자인 · 시술 후"),
+      p("procedure-hairline-16", "디자인, 니들 작업, 상담 과정"),
+      p("procedure-hairline-13", "시술 전, 디자인, 시술 후"),
       p("procedure-hairline-14", "시술 전후 모음"),
       p("procedure-hairline-15", "시술 설명과 결과"),
     ],
@@ -64,24 +64,24 @@ export const SERVICES: Service[] = [
     shots: [
       p("procedure-part-line-18", "시술 설명과 결과"),
       p("procedure-part-line-21", "가르마 부위 근접 전후"),
-      p("procedure-part-line-22", "정수리 · 가르마 전후"),
+      p("procedure-part-line-22", "정수리와 가르마 전후"),
       p("procedure-part-line-23", "정면 전후"),
       p("procedure-part-line-24", "두피 근접 전후"),
       p("procedure-part-line-25", "위에서 본 정수리 전후"),
-      p("procedure-part-line-20", "시술 장면 · 니들 디테일"),
+      p("procedure-part-line-20", "시술 장면과 니들 디테일"),
     ],
   },
   {
     num: "03",
-    name: "정수리 · 사이드 · 측두부",
+    name: "정수리, 사이드, 측두부",
     en: "CROWN & SIDE",
     desc: "넓은 면적을 균일한 밀도로 채우는 작업입니다. 정수리는 가마 방향, 측두부는 두상 곡면을 따라 점의 크기와 깊이를 달리해 자연스러운 음영을 만듭니다.",
-    quote: "넓은 면적일수록 밀도의 균일함이 결과를 좌우합니다.",
+    quote: "면적이 넓을수록 밀도가 고르게 맞아야 자연스럽습니다.",
     shots: [
       p("procedure-full-work-07", "시술 설명과 결과"),
       p("procedure-full-work-05", "시술 전후 모음"),
-      p("procedure-full-work-06", "시술 전 · 디자인 · 시술 후"),
-      p("procedure-full-work-08", "옆모습 · 뒷모습 전후"),
+      p("procedure-full-work-06", "시술 전, 디자인, 시술 후"),
+      p("procedure-full-work-08", "옆모습과 뒷모습 전후"),
     ],
   },
   {
@@ -92,8 +92,8 @@ export const SERVICES: Service[] = [
     quote: "함부로 삭발을 권장하지 않습니다. 커버가 불가능할 때만 권장합니다.",
     shots: [
       p("procedure-shaved-smp-03", "시술 설명과 결과"),
-      p("procedure-shaved-smp-01", "옆모습 · 뒷모습 전후"),
-      p("procedure-shaved-smp-02", "정면 · 정수리 전후"),
+      p("procedure-shaved-smp-01", "옆모습과 뒷모습 전후"),
+      p("procedure-shaved-smp-02", "정면과 정수리 전후"),
       p("procedure-shaved-smp-04", "시술 전후 모음"),
     ],
   },
@@ -106,7 +106,7 @@ export const SERVICES: Service[] = [
     // 시술 영상 2편을 스트립 맨 앞에 — 대표 지시(2026-08-04).
     videos: SCAR_COVER_VIDEOS,
     shots: [
-      p("procedure-scar-cover-09", "정면 · 측면 전후"),
+      p("procedure-scar-cover-09", "정면과 측면 전후"),
       p("procedure-scar-cover-10", "뒤통수 흉터 전후"),
       p("procedure-scar-cover-11", "측면 헤어라인 흉터 전후"),
       p("procedure-scar-cover-12", "시술 장면"),

@@ -26,7 +26,7 @@ export default function Franchise() {
           {/* 문장 단위로 끊는다(Network·Services와 같은 규칙). 모바일은 한
               문장도 한 줄에 안 들어가므로 br을 숨긴다. */}
           <br className="hidden dk:block" /> {SITE.branch}의 시술
-          기준·부자재·교육 체계를 그대로 이관합니다.
+          기준과 부자재, 교육 체계를 그대로 이관합니다.
         </p>
 
         <div className="split mt-14 grid items-stretch gap-10 dk:grid-cols-[5fr_7fr]">
@@ -85,7 +85,7 @@ export default function Franchise() {
               href="#consult"
               className="mt-7 inline-block rounded-[2px] bg-ink px-[30px] py-3.5 text-[14px] font-bold text-page transition-colors hover:bg-night-lift"
             >
-              가맹 · 창업 문의
+              가맹 창업 문의
             </a>
           </div>
         </div>
