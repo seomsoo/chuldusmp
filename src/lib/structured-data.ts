@@ -1,6 +1,8 @@
 import { SITE } from "@/config/site";
 import { SERVICES } from "@/content/services";
 import { CAREERS, FOUNDER } from "@/content/founder";
+import { CEO_IMAGES } from "@/content/images";
+import { pick } from "@/content/media";
 
 /**
  * 업체 구조화 데이터(JSON-LD) 빌더.
@@ -16,17 +18,26 @@ import { CAREERS, FOUNDER } from "@/content/founder";
 /** 스키마에 넣을 절대 URL. 경로는 슬래시로 시작한다고 가정한다. */
 const abs = (path: string) => `${SITE.domain}${path}`;
 
-export function buildBusinessJsonLd() {
+/**
+ * 구글 검색 결과 썸네일로 추천하는 사진 — 지점 섹션 본점 카드의 대표 상반신 컷.
+ * 화면에 실제로 보이는 사진이어야 한다(위 지침). 본점 카드 사진을 바꾸면 여기도 맞출 것.
+ *
+ * og:image(로고)는 카톡 공유 미리보기용으로 그대로 두고, 구글에는 여기서 따로 알린다
+ * (2026-12-21 결정). 로고처럼 글자 박힌 이미지를 추천하면 구글이 추천을 무시하고
+ * 본문 사진을 임의로 고른다 — 그래서 검색 결과에 지점 원장 사진이 썸네일로 떴었다.
+ */
+const THUMBNAIL = pick(CEO_IMAGES, "ceo-portrait-04");
+
+export function buildSiteJsonLd() {
   // 도메인·전화가 채워지기 전(스켈레톤 상태)에는 구조화 데이터를 렌더하지 않는다.
   if (!SITE.domain || !SITE.phone) return null;
 
-  return {
-    "@context": "https://schema.org",
+  const business = {
     // LocalBusiness의 하위 타입 — 업종을 구체화하면 로컬 검색 분류에 유리하다.
     "@type": "HealthAndBeautyBusiness",
     "@id": `${SITE.domain}/#business`,
     name: `${SITE.name} ${SITE.branch}`,
-    image: abs("/og-image.jpg"),
+    image: abs(THUMBNAIL.src),
     url: SITE.domain,
     telephone: SITE.phone,
     priceRange: "₩₩",
@@ -108,4 +119,21 @@ export function buildBusinessJsonLd() {
     ].filter(Boolean),
     ...(SITE.links.naverMap ? { hasMap: SITE.links.naverMap } : {}),
   };
+
+  // 페이지 대표 이미지 — 구글 문서가 미리보기 이미지를 추천하는 방법으로 첫째로 드는 자리다.
+  // mainEntity로 업체를 가리켜, 업체 image(같은 사진)도 함께 대표 이미지 신호가 된다.
+  const webpage = {
+    "@type": "WebPage",
+    "@id": `${SITE.domain}/#webpage`,
+    url: SITE.domain,
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: abs(THUMBNAIL.src),
+      width: THUMBNAIL.width,
+      height: THUMBNAIL.height,
+    },
+    mainEntity: { "@id": business["@id"] },
+  };
+
+  return { "@context": "https://schema.org", "@graph": [webpage, business] };
 }

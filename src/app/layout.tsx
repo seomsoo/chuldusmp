@@ -3,7 +3,7 @@ import { Bebas_Neue } from "next/font/google";
 import Script from "next/script";
 import ContactTracker from "@/components/ContactTracker";
 import { SITE } from "@/config/site";
-import { buildBusinessJsonLd } from "@/lib/structured-data";
+import { buildSiteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 // 영문 디스플레이용. 대문자 전용 콘덴스드 서체라 브랜드 표기에만 쓴다(본문 금지).
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   },
 };
 
-const businessJsonLd = buildBusinessJsonLd();
+const siteJsonLd = buildSiteJsonLd();
 
 export default function RootLayout({
   children,
@@ -71,11 +71,11 @@ export default function RootLayout({
         {/* 구조화 데이터는 실행 코드가 아니라 데이터다. next/script를 쓰면 정적 HTML에
             ld+json 태그로 박히지 않고 스크립트 로더 큐에 실려 나가므로, Next 공식 권장대로
             네이티브 <script>로 렌더한다. `<`는 XSS 방지용으로 이스케이프한다. */}
-        {businessJsonLd ? (
+        {siteJsonLd ? (
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c"),
+              __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c"),
             }}
           />
         ) : null}
