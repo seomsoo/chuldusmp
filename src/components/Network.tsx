@@ -152,7 +152,7 @@ export default function Network() {
             (원형 아바타는 '팀 소개 위젯'처럼, 헤어라인 로우는 사진이 너무 작아
             얼굴이 안 보여서 폐기했다.) 플레이트 폭을 ~190px에 묶어 두는 게 핵심 —
             여기를 키우면 본점(380px 전신)이 다시 묻힌다.
-            사진이 없는 지점(광주)은 스틸 플레이스홀더로 그리드 리듬을 지킨다. */}
+            사진이 없는 지점은 스틸 플레이스홀더로 그리드 리듬을 지킨다. */}
         <div className="mt-12">
           <div className="flex items-baseline gap-4 border-b border-ink/16 pb-3.5">
             <span className="text-[10px] font-bold tracking-[0.3em] text-steel-500">
@@ -160,7 +160,7 @@ export default function Network() {
             </span>
           </div>
 
-          <ul className="m-0 grid list-none grid-cols-2 gap-x-3 gap-y-9 p-0 pt-8 dk:grid-cols-6 dk:gap-x-5">
+          <ul className="m-0 grid list-none grid-cols-3 gap-x-3 gap-y-9 p-0 pt-8 dk:grid-cols-6 dk:gap-x-5">
             {rest.map((b, i) => (
               <li key={b.ko}>
                 {/* 본점이 01이므로 지점은 02부터 잇는다 — 한 네트워크의 연번. */}
@@ -191,7 +191,7 @@ function BranchCard({ branch: b, index }: { branch: Branch; index: number }) {
             src={b.photo}
             alt={`${b.ko}${b.manager ? ` ${b.manager}` : ""} 원장`}
             fill
-            sizes="(max-width: 900px) 45vw, 190px"
+            sizes="(max-width: 900px) 30vw, 190px"
             className="object-cover object-[center_18%] transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (

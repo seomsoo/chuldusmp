@@ -48,6 +48,12 @@ const RENAME = {
 };
 
 /**
+ * 변환에서 제외할 원본 (치환 전 이름). 이탈한 지점의 원장 사진이다(2026-12-20 대표 지시).
+ * 원본은 로컬 폴더에 남아 있어서, 여기서 막지 않으면 다음 실행 때 public/에 다시 생긴다.
+ */
+const EXCLUDE = { branch: ["홍대", "강서", "광주"] };
+
+/**
  * 파일명 접두사별 인코딩 프로파일.
  * text: 글자가 박힌 슬라이드/스크린샷 — 압축을 세게 걸면 글자가 뭉개지므로 품질을 높인다.
  * photo: 인물/시술 사진 — 표준 압축.
@@ -146,6 +152,7 @@ async function main() {
         .basename(file, path.extname(file))
         .normalize("NFC")
         .toLowerCase();
+      if (EXCLUDE[outDir]?.includes(stem)) continue;
       const destPath = path.join(to, `${RENAME[outDir]?.[stem] ?? stem}.webp`);
       if (!FORCE && existsSync(destPath)) {
         skipped++;
